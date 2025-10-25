@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Astrologer | Vedic Astrology Services</title>
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+        (function(){
+            emailjs.init("C9ggOr0bQauSzf7Br"); // Replace with your EmailJS public key
+        })();
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 120px 2rem 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            min-height: 500px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><circle cx="100" cy="100" r="2" fill="white" opacity="0.3"/><circle cx="300" cy="200" r="2" fill="white" opacity="0.3"/><circle cx="500" cy="150" r="2" fill="white" opacity="0.3"/><circle cx="700" cy="250" r="2" fill="white" opacity="0.3"/><circle cx="900" cy="100" r="2" fill="white" opacity="0.3"/><circle cx="1100" cy="200" r="2" fill="white" opacity="0.3"/></svg>');
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-button {
+            background: white;
+            color: #667eea;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .quote-icon {
+            font-size: 3rem;
+            opacity: 0.3;
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .contact-info {
+            max-width: 800px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .contact-item h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .contact-item p, .contact-item a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .about-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-box {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .urgency-banner {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.9; }
+        }
+
+        .footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="logo" onclick="showPage('home')">✨ Master Astrologer</div>
+            <ul class="nav-links">
+                <li><a onclick="showPage('home')">Home</a></li>
+                <li><a onclick="showPage('about')">About</a></li>
+                <li><a onclick="showPage('services')">Services</a></li>
+                <li><a onclick="showPage('testimonials')">Testimonials</a></li>
+                <li><a onclick="showPage('contact')">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Know Your Future, Shape Your Destiny</h1>
+                <p>Every decision you make today affects your future. Discover what's coming and change the direction of your life with expert astrological guidance.</p>
+                <button class="cta-button" onclick="showPage('contact')">Book Your Consultation</button>
+            </div>
+        </section>
+
+        <section class="container">
+            <h2 class="section-title">Featured Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">❤️</div>
+                    <h3>Love & Relationships</h3>
+                    <p>Resolve conflicts and strengthen bonds with expert astrological guidance.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💼</div>
+                    <h3>Career Guidance</h3>
+                    <p>Unlock your professional potential and overcome career obstacles.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔮</div>
+                    <h3>Vedic Astrology</h3>
+                    <p>Ancient wisdom for modern challenges. Deep insights into your life path.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💎</div>
+                    <h3>Gemstone Consultation</h3>
+                    <p>Enhance planetary energies with the right gemstone for positive changes.</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="cta-button" onclick="showPage('services')">View All Services</button>
+            </div>
+        </section>
+
+        <section style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 4rem 2rem;">
+            <div class="container">
+                <h2 class="section-title">Why Choose Us</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">🎓</div>
+                        <h3>Expert Knowledge</h3>
+                        <p>Decades of proven expertise in Vedic astrology</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">✨</div>
+                        <h3>Proven Results</h3>
+                        <p>Transforming thousands of lives with accurate predictions</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🎯</div>
+                        <h3>Personalized Solutions</h3>
+                        <p>Customized remedies for your unique situation</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">💯</div>
+                        <h3>Trusted Guidance</h3>
+                        <p>Honest advice with your best interests at heart</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="urgency-banner">
+            Don't wait too long. The planets are supporting you right now, but this chance won't stay forever.
+        </div>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="about" class="page">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>About Master Astrologer</h1>
+                <p>Your Guide to Cosmic Wisdom and Spiritual Enlightenment</p>
+            </div>
+        </section>
+
+        <section class="container">
+            <div class="about-content" style="text-align: center;">
+                <div class="about-image">🔮</div>
+                <h3 style="font-size: 1.8rem; color: #667eea; margin-bottom: 1rem;">Illuminating Paths Since 2000</h3>
+                
+                <p style="font-size: 1.1rem; line-height: 1.8; color: #555; margin-bottom: 1.5rem; text-align: left;">
+                    With over two decades of experience in Vedic astrology, palmistry, numerology, and spiritual sciences, we have dedicated our lives to helping people find clarity, peace, and prosperity. Our journey began with a deep fascination for the ancient wisdom of the cosmos and how celestial movements influence our daily lives.
+                </p>
+                
+                <p style="font-size: 1.1rem; line-height: 1.8; color: #555; margin-bottom: 1.5rem; text-align: left;">
+                    We believe that astrology is not just about predicting the future—it's about empowering you to make informed decisions and take control of your destiny. Through personalized consultations, we provide accurate predictions, practical remedies, and spiritual guidance tailored to your unique life circumstances.
+                </p>
+                
+                <p style="font-size: 1.1rem; line-height: 1.8; color: #555; margin-bottom: 2rem; text-align: left;">
+                    Our approach combines traditional Vedic knowledge with modern understanding, ensuring that the guidance you receive is both authentic and applicable to contemporary life challenges. Whether you're facing career dilemmas, relationship issues, health concerns, or financial uncertainties, we're here to illuminate your path forward.
+                </p>
+
+                <div class="about-stats">
+                    <div class="stat-box">
+                        <div class="stat-number">20+</div>
+                        <p style="color: #666;">Years of Experience</p>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">10,000+</div>
+                        <p style="color: #666;">Happy Clients</p>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">98%</div>
+                        <p style="color: #666;">Accuracy Rate</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 4rem 2rem; color: white;">
+            <div class="container">
+                <h2 class="section-title" style="color: white;">Our Philosophy</h2>
+                <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+                    <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 1.5rem;">
+                        "The stars impel, but do not compel. Astrology is a guide, not a verdict. We believe in empowering you with knowledge so you can make the best choices for your life."
+                    </p>
+                    <p style="font-size: 1.1rem; line-height: 1.8;">
+                        Our mission is to bridge ancient wisdom with modern life, providing you with the tools and insights needed to navigate life's challenges with confidence and grace.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- SERVICES PAGE -->
+    <div id="services" class="page">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Our Astrology Services</h1>
+                <p>Comprehensive solutions for all aspects of your life</p>
+            </div>
+        </section>
+
+        <section class="container">
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">❤️</div>
+                    <h3>Love & Relationships</h3>
+                    <p>Resolve conflicts and strengthen bonds with expert astrological guidance for harmonious relationships.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💼</div>
+                    <h3>Career Guidance</h3>
+                    <p>Unlock your professional potential and overcome career obstacles with celestial insights.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🏠</div>
+                    <h3>Vastu Consultation</h3>
+                    <p>Harmonize your living and working spaces for prosperity and positive energy flow.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔮</div>
+                    <h3>Vedic Astrology</h3>
+                    <p>Ancient wisdom for modern challenges. Deep insights into your life path and purpose.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">⭐</div>
+                    <h3>Horoscope Reading</h3>
+                    <p>Precise predictions based on planetary positions. Accurate timing of important events.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🤲</div>
+                    <h3>Palmistry</h3>
+                    <p>Decode the secrets of your hands. Reveals aspects of health, career, and future.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💎</div>
+                    <h3>Gemstone Consultation</h3>
+                    <p>Enhance planetary energies with the right gemstone for positive life changes.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔢</div>
+                    <h3>Numerology</h3>
+                    <p>Uncover the power of numbers in your life. Insights into personality and destiny.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💰</div>
+                    <h3>Financial Astrology</h3>
+                    <p>Gain control over your financial destiny with guidance on wealth and investments.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🏥</div>
+                    <h3>Health Astrology</h3>
+                    <p>Understand astrological influences on your health with personalized remedies.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💑</div>
+                    <h3>Marriage Compatibility</h3>
+                    <p>Ensure a harmonious partnership with detailed astrological compatibility analysis.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🙏</div>
+                    <h3>Spiritual Remedies</h3>
+                    <p>Practical remedies and simple solutions for complex life problems and obstacles.</p>
+                </div>
+            </div>
+        </section>
+
+        <section style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 3rem 2rem; text-align: center;">
+            <h2 style="font-size: 2rem; margin-bottom: 1rem; color: #667eea;">Ready to Transform Your Life?</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 2rem; color: #666;">Book a consultation today and start your journey towards clarity and success</p>
+            <button class="cta-button" onclick="showPage('contact')">Contact Us Now</button>
+        </section>
+    </div>
+
+    <!-- TESTIMONIALS PAGE -->
+    <div id="testimonials" class="page">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Client Testimonials</h1>
+                <p>Real stories from people whose lives we've transformed</p>
+            </div>
+        </section>
+
+        <section class="container">
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="quote-icon">"</div>
+                    <p class="testimonial-text">I was unsure at first, but the predictions were shockingly accurate. Within a few months, my career took a complete turn for the better. Truly life-changing experience!</p>
+                    <p class="testimonial-author">- Rajesh Kumar</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="quote-icon">"</div>
+                    <p class="testimonial-text">My relationship was about to fall apart. With the guidance I received, we're now happier and more connected than ever. Genuinely grateful for the support.</p>
+                    <p class="testimonial-author">- Priya Singh</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="quote-icon">"</div>
+                    <p class="testimonial-text">The financial astrology consultation helped me make the right investment decisions. My business has grown beyond my expectations. Highly recommended!</p>
+                    <p class="testimonial-author">- Amit Sharma</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="quote-icon">"</div>
+                    <p class="testimonial-text">I was struggling with health issues for years. The remedies suggested were simple yet incredibly effective. I feel like a new person now!</p>
+                    <p class="testimonial-author">- Meera Patel</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="quote-icon">"</div>
+                    <p class="testimonial-text">The marriage compatibility report was so detailed and accurate. It helped us understand each other better and prepare for a beautiful future together.</p>
+                    <p class="testimonial-author">- Vikram & Neha</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="quote-icon">"</div>
+                    <p class="testimonial-text">The gemstone recommendation changed my life! I noticed positive changes within weeks. The energy and confidence I feel now is amazing.</p>
+                    <p class="testimonial-author">- Sanjay Gupta</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="urgency-banner">
+            Join thousands of satisfied clients. Your transformation starts today!
+        </div>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Get In Touch</h1>
+                <p>Ready to discover your destiny? Contact us today for a consultation</p>
+            </div>
+        </section>
+
+        <section class="container">
+            <h2 class="section-title">Contact Information</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>📍 Address</h3>
+                    <p>123 Spiritual Avenue<br>Your City, State<br>PIN - 123456</p>
+                </div>
+                <div class="contact-item">
+                    <h3>📞 Phone</h3>
+                    <p><a href="tel:+919876543210">+91 98765 43210</a></p>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem;">Available for calls</p>
+                </div>
+                <div class="contact-item">
+                    <h3>📧 Email</h3>
+                    <p><a href="mailto:contact@astrologer.com">contact@astrologer.com</a></p>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem;">We reply within 24 hours</p>
+                </div>
+                <div class="contact-item">
+                    <h3>🕐 Hours</h3>
+                    <p>9:00 AM - 9:00 PM</p>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem;">7 Days a Week</p>
+                </div>
+            </div>
+        </section>
+
+        <section style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 4rem 2rem;">
+            <div class="container">
+                <h2 class="section-title">Book Your Consultation</h2>
+                <div style="max-width: 600px; margin: 0 auto; background: white; padding: 3rem; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+                    <form id="consultationForm" style="display: grid; gap: 1.5rem;">
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem; color: #667eea; font-weight: bold;">Full Name *</label>
+                            <input type="text" name="name" id="name" required style="width: 100%; padding: 0.8rem; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" onfocus="this.style.borderColor='#667eea'" onblur="this.style.borderColor='#e2e8f0'">
+                        </div>
+                        
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem; color: #667eea; font-weight: bold;">Email *</label>
+                            <input type="email" name="email" id="email" required style="width: 100%; padding: 0.8rem; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" onfocus="this.style.borderColor='#667eea'" onblur="this.style.borderColor='#e2e8f0'">
+                        </div>
+                        
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem; color: #667eea; font-weight: bold;">Phone Number *</label>
+                            <input type="tel" name="phone" id="phone" required style="width: 100%; padding: 0.8rem; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" onfocus="this.style.borderColor='#667eea'" onblur="this.style.borderColor='#e2e8f0'">
+                        </div>
+                        
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem; color: #667eea; font-weight: bold;">Date of Birth *</label>
+                            <input type="date" name="dob" id="dob" required style="width: 100%; padding: 0.8rem; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" onfocus="this.style.borderColor='#667eea'" onblur="this.style.borderColor='#e2e8f0'">
+                        </div>
+                        
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem; color: #667eea; font-weight: bold;">Time of Birth</label>
+                            <input type="time" name="time" id="time" style="width: 100%; padding: 0.8rem; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" onfocus="this.style.borderColor='#667eea'" onblur="this.style.borderColor='#e2e8f0'">
+                        </div>
+                        
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem; color: #667eea; font-weight: bold;">Place of Birth</label>
+                            <input type="text" name="place" id="place" style="width: 100%; padding: 0.8rem; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" onfocus="this.style.borderColor='#667eea'" onblur="this.style.borderColor='#e2e8f0'">
+                        </div>
+                        
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem; color: #667eea; font-weight: bold;">Service Required *</label>
+                            <select name="service" id="service" required style="width: 100%; padding: 0.8rem; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" onfocus="this.style.borderColor='#667eea'" onblur="this.style.borderColor='#e2e8f0'">
+                                <option value="">Select a service</option>
+                                <option value="Love & Relationships">Love & Relationships</option>
+                                <option value="Career Guidance">Career Guidance</option>
+                                <option value="Vastu Consultation">Vastu Consultation</option>
+                                <option value="Vedic Astrology">Vedic Astrology</option>
+                                <option value="Horoscope Reading">Horoscope Reading</option>
+                                <option value="Palmistry">Palmistry</option>
+                                <option value="Gemstone Consultation">Gemstone Consultation</option>
+                                <option value="Numerology">Numerology</option>
+                                <option value="Financial Astrology">Financial Astrology</option>
+                                <option value="Health Astrology">Health Astrology</option>
+                                <option value="Marriage Compatibility">Marriage Compatibility</option>
+                                <option value="Spiritual Remedies">Spiritual Remedies</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem; color: #667eea; font-weight: bold;">Preferred Date & Time</label>
+                            <input type="datetime-local" name="appointment" id="appointment" style="width: 100%; padding: 0.8rem; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;" onfocus="this.style.borderColor='#667eea'" onblur="this.style.borderColor='#e2e8f0'">
+                        </div>
+                        
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem; color: #667eea; font-weight: bold;">Message / Questions</label>
+                            <textarea name="message" id="message" rows="4" style="width: 100%; padding: 0.8rem; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1rem; resize: vertical; transition: border-color 0.3s;" onfocus="this.style.borderColor='#667eea'" onblur="this.style.borderColor='#e2e8f0'"></textarea>
+                        </div>
+                        
+                        <button type="submit" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 1rem 2rem; border: none; border-radius: 50px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: transform 0.3s, box-shadow 0.3s;" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 10px 25px rgba(0,0,0,0.2)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                            📧 Send Consultation Request
+                        </button>
+                    </form>
+                    
+                    <div id="formMessage" style="margin-top: 1rem; padding: 1rem; border-radius: 8px; display: none; text-align: center; font-weight: bold;"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2025 Master Astrologer. All rights reserved.</p>
+        <p style="margin-top: 0.5rem;">Transform your life with ancient wisdom and celestial guidance.</p>
+    </footer>
+
+    <script>
+        function showPage(pageName) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageName).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // Add animation on page load
+        window.addEventListener('load', () => {
+            const cards = document.querySelectorAll('.service-card, .feature-item, .testimonial-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+
+        // Animate elements when they come into view
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.addEventListener('DOMContentLoaded', () => {
+            const animatedElements = document.querySelectorAll('.service-card, .feature-item, .testimonial-card, .contact-item');
+            animatedElements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+
+        // Smooth hover effects for buttons
+        const buttons = document.querySelectorAll('.cta-button');
+        buttons.forEach(button => {
+            button.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-3px)';
+                this.style.boxShadow = '0 10px 25px rgba(0,0,0,0.2)';
+            });
+            button.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = 'none';
+            });
+        });
+
+        // Handle form submission with EmailJS
+        const form = document.getElementById('consultationForm');
+        const formMessage = document.getElementById('formMessage');
+        
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show loading message
+            formMessage.style.display = 'block';
+            formMessage.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+            formMessage.style.color = 'white';
+            formMessage.textContent = '⏳ Sending your request...';
+            
+            // Prepare template parameters
+            const templateParams = {
+                from_name: document.getElementById('name').value,
+                from_email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                dob: document.getElementById('dob').value,
+                time: document.getElementById('time').value || 'Not provided',
+                place: document.getElementById('place').value || 'Not provided',
+                service: document.getElementById('service').value,
+                appointment: document.getElementById('appointment').value || 'Not specified',
+                message: document.getElementById('message').value || 'No additional message',
+                to_email: 'mahakalb319@gmail.com'
+            };
+            
+            // Send email using EmailJS
+            emailjs.send('service_9vl3wh6', 'template_jcjcqgg', templateParams)
+                .then(function(response) {
+                    console.log('SUCCESS!', response.status, response.text);
+                    
+                    // Show success message
+                    formMessage.style.background = '#10b981';
+                    formMessage.textContent = '✅ Your consultation request has been sent successfully! We will contact you soon.';
+                    
+                    // Reset form
+                    form.reset();
+                    
+                    // Hide message after 5 seconds
+                    setTimeout(() => {
+                        formMessage.style.display = 'none';
+                    }, 5000);
+                }, function(error) {
+                    console.log('FAILED...', error);
+                    
+                    // Show error message
+                    formMessage.style.background = '#ef4444';
+                    formMessage.textContent = '❌ Failed to send request. Please try again or call us directly.';
+                    
+                    // Hide message after 5 seconds
+                    setTimeout(() => {
+                        formMessage.style.display = 'none';
+                    }, 5000);
+                });
+        });
+    </script>
+</body>
+</html>
